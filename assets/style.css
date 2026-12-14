@@ -1,0 +1,146 @@
+/* Tokens: paleta de referència validada (skill dataviz), clar i fosc seleccionats. */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --lisboa: #257de0;   /* slot 1 */
+  --algarve: #f47230;  /* slot 2 */
+  --risc: #ec4647;     /* slot 8: èmfasi de risc */
+  --neutre: #c2c2c2;   /* context, sense èmfasi */
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
+    --lisboa: #338ced; --algarve: #e76624; --risc: #eb6263; --neutre: #5a5a5a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
+  --lisboa: #338ced; --algarve: #e76624; --risc: #eb6263; --neutre: #5a5a5a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--lisboa); }
+
+/* Navegació de capítols */
+nav.toc {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--page) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--border);
+}
+nav.toc ol {
+  display: flex; gap: 4px; margin: 0 auto; padding: 8px 16px; max-width: 1180px;
+  list-style: none; overflow-x: auto; scrollbar-width: none;
+}
+nav.toc a {
+  display: block; white-space: nowrap; padding: 6px 12px; border-radius: 999px;
+  font-size: 14px; color: var(--ink-2); text-decoration: none;
+}
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); background: var(--surface); }
+nav.toc a.actiu { color: var(--ink); background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 80px; }
+
+/* Portada */
+header.hero { padding: 72px 0 40px; max-width: 860px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+h1 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+.big-idea { font-size: 20px; color: var(--ink-2); margin: 0; max-width: 62ch; }
+.big-idea strong { color: var(--ink); }
+
+/* Xifres destacades */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 32px 0 0; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.tile .valor { font-size: 34px; font-weight: 650; line-height: 1.1; }
+.tile .etiqueta { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.tile.risc .valor { color: var(--ink); }
+.tile .marca { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; }
+
+/* Capítols */
+section.capitol {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px;
+  padding: 56px 0; border-top: 1px solid var(--border); align-items: start;
+}
+section.capitol.ample { grid-template-columns: 1fr; }
+.text { position: sticky; top: 76px; }
+.num-cap { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+.text p { margin: 0 0 12px; color: var(--ink-2); }
+.text p strong { color: var(--ink); }
+.clau {
+  margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--risc);
+  background: var(--surface); border-radius: 0 8px 8px 0; font-size: 15px; color: var(--ink);
+}
+
+.chart { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 12px 8px; }
+.chart h3 { font-size: 16px; margin: 0 4px 2px; }
+.chart .sub { font-size: 14px; color: var(--ink-2); margin: 0 4px 8px; }
+.plot { width: 100%; height: 400px; }
+.plot.alt { height: 460px; }
+.plot.baix { height: 300px; }
+.chart + .chart { margin-top: 16px; }
+
+/* Llegenda HTML (identitat mai només per color: també hi ha etiquetes directes) */
+.llegenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 4px 6px; font-size: 14px; color: var(--ink-2); }
+.llegenda span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+  margin-right: 6px; vertical-align: -1px; background: var(--c);
+}
+
+/* Interruptor */
+.toggle { display: flex; gap: 4px; margin: 4px 4px 8px; padding: 3px; background: var(--page); border-radius: 999px; width: fit-content; border: 1px solid var(--border); }
+.toggle button {
+  font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink-2);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.toggle button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
+.toggle button:focus-visible { outline: 2px solid var(--lisboa); outline-offset: 1px; }
+
+/* Comparativa perfil */
+table.perfil { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 4px; }
+table.perfil th, table.perfil td { padding: 8px 6px; border-bottom: 1px solid var(--grid); text-align: left; }
+table.perfil th { color: var(--ink-2); font-weight: 600; font-size: 13px; }
+table.perfil td.n { text-align: right; font-variant-numeric: tabular-nums; }
+table.perfil td.destaca { color: var(--risc); font-weight: 650; }
+
+/* Taules de dades accessibles */
+details { margin: 8px 4px 4px; font-size: 14px; }
+summary { cursor: pointer; color: var(--ink-2); }
+details table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+details th, details td { text-align: left; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--grid); }
+details td.n { text-align: right; }
+
+/* Recomanacions */
+.recos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
+.reco { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.reco .n { font-size: 13px; color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
+.reco h3 { font-size: 18px; margin: 4px 0 8px; }
+.reco p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+.notes { font-size: 15px; color: var(--ink-2); max-width: 80ch; }
+.notes h3 { color: var(--ink); font-size: 16px; margin: 24px 0 6px; }
+.notes ul { padding-left: 20px; margin: 0; }
+.notes li { margin-bottom: 6px; }
+footer { color: var(--ink-2); font-size: 13px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+@media (max-width: 860px) {
+  section.capitol { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; }
+  .text { position: static; }
+  .plot { height: 340px; }
+  .plot.alt { height: 420px; }
+  header.hero { padding-top: 40px; }
+}

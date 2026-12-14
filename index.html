@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cancel·lacions es poden veure venir</title>
+<meta name="description" content="Data storytelling sobre les cancel·lacions de reserves en dos hotels de Portugal (2015–2017).">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+</head>
+<body>
+
+<nav class="toc" aria-label="Capítols">
+  <ol>
+    <li><a href="#inici">Inici</a></li>
+    <li><a href="#c1">1 · El problema</a></li>
+    <li><a href="#c2">2 · L'antelació</a></li>
+    <li><a href="#c3">3 · El canal</a></li>
+    <li><a href="#c4">4 · El client</a></li>
+    <li><a href="#c5">5 · Les reserves «segures»</a></li>
+    <li><a href="#c6">6 · Què es perd de veritat</a></li>
+    <li><a href="#c7">7 · Què fer</a></li>
+    <li><a href="#dades">Dades i límits</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="hero" id="inici">
+  <p class="eyebrow">Reserves d'hotel a Portugal · 2015–2017</p>
+  <h1>Les cancel·lacions no són atzar: es poden veure venir</h1>
+  <p class="big-idea">Els propietaris d'hotels haurien de poder entendre i preveure les cancel·lacions, perquè n'hi ha un percentatge <strong>molt alt però previsible</strong> a partir de senyals com <strong>l'antelació, el canal de reserva o l'historial del client</strong>; si no ho fan, corren el risc de perdre benefici.</p>
+  <div class="tiles" id="tiles-hero"></div>
+</header>
+
+<!-- 1 · EL PROBLEMA -->
+<section class="capitol" id="c1">
+  <div class="text">
+    <p class="num-cap">Capítol 1 · El problema</p>
+    <h2>Dos hotels, dos maneres de cancel·lar</h2>
+    <p>Analitzem totes les reserves de dos hotels portuguesos: un <strong>hotel urbà a Lisboa</strong> i un <strong>resort a l'Algarve</strong>.</p>
+    <p>A <strong>Lisboa</strong> es cancel·len més de 4 de cada 10 reserves, i ho fa <strong>tot l'any per igual</strong>, entre el 37% i el 47% segons el mes.</p>
+    <p>A l'<strong>Algarve</strong> es cancel·la menys, però la taxa <strong>segueix la temporada</strong>: del 15% al gener fins al 34% a l'estiu.</p>
+    <p class="clau">Per què passa? Els tres capítols següents mostren tres senyals que avisen d'una cancel·lació abans que passi.</p>
+  </div>
+  <div>
+    <div class="chart">
+      <h3>Percentatge de reserves cancel·lades, per mes d'arribada</h3>
+      <p class="sub">Mitjana de 2015–2017. Passa el cursor per sobre per veure'n el detall.</p>
+      <div class="llegenda"><span style="--c:var(--lisboa)">Lisboa (hotel urbà)</span><span style="--c:var(--algarve)">Algarve (resort)</span></div>
+      <div id="g-mesos" class="plot" role="img" aria-label="Gràfic de línies: taxa de cancel·lació mensual per hotel"></div>
+      <details id="t-mesos"></details>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · ANTELACIÓ -->
+<section class="capitol" id="c2">
+  <div class="text">
+    <p class="num-cap">Capítol 2 · Senyal 1</p>
+    <h2>Com més lluny és l'arribada, més probable és la cancel·lació</h2>
+    <p>Una reserva feta la mateixa setmana gairebé mai es cancel·la: <strong>menys d'1 de cada 10</strong>.</p>
+    <p>Quan es reserva amb <strong>més de 6 mesos</strong> d'antelació, se'n cancel·la <strong>més de la meitat</strong>. Hi ha més temps perquè canviïn els plans o perquè el client trobi una oferta millor.</p>
+    <p>A l'estiu es reserva amb molta més antelació (fins a 5 mesos de mitjana), i per això també es cancel·la més.</p>
+    <p class="clau">L'antelació és el senyal més clar i l'hotel el coneix des del primer dia.</p>
+  </div>
+  <div class="chart">
+    <h3>Percentatge de reserves cancel·lades segons l'antelació</h3>
+    <p class="sub">Temps entre el dia de la reserva i el dia d'arribada.</p>
+    <div id="g-antelacio" class="plot" role="img" aria-label="Gràfic de barres: taxa de cancel·lació per antelació"></div>
+    <details id="t-antelacio"></details>
+  </div>
+</section>
+
+<!-- 3 · CANAL -->
+<section class="capitol" id="c3">
+  <div class="text">
+    <p class="num-cap">Capítol 3 · Senyal 2</p>
+    <h2>Les agències en línia concentren la major part de l'ingrés cancel·lat</h2>
+    <p>Les reserves que arriben per <strong>agències en línia</strong> no són les que més es cancel·len en proporció, però són les més nombroses. Per això acumulen <strong>6 de cada 10 euros</strong> cancel·lats.</p>
+    <p>Els <strong>grups</strong> tenen la taxa més alta (més del 60%). En canvi, qui reserva <strong>directament</strong> amb l'hotel cancel·la molt poc.</p>
+    <p class="clau">El canal per on entra la reserva diu molt sobre el risc que es cancel·li.</p>
+  </div>
+  <div class="chart">
+    <h3>Part de l'ingrés cancel·lat que ve de cada canal</h3>
+    <p class="sub">Ingrés cancel·lat = preu per nit × nits de les reserves cancel·lades. El cursor mostra també la taxa de cancel·lació.</p>
+    <div id="g-segment" class="plot" role="img" aria-label="Gràfic de barres horitzontals: part de l'ingrés cancel·lat per canal"></div>
+    <details id="t-segment"></details>
+  </div>
+</section>
+
+<!-- 4 · CLIENT -->
+<section class="capitol" id="c4">
+  <div class="text">
+    <p class="num-cap">Capítol 4 · Senyal 3</p>
+    <h2>El comportament del client també avisa</h2>
+    <p>Qui <strong>ja ha cancel·lat abans</strong> torna a cancel·lar en més de 9 de cada 10 casos.</p>
+    <p>Qui fa alguna <strong>petició especial</strong> (un bressol, un pis alt, una habitació tranquil·la...) cancel·la la meitat que qui no en fa cap. Demanar-ho és un senyal de compromís amb el viatge.</p>
+    <p>Els <strong>clients que repeteixen</strong> cancel·len molt menys que els nous.</p>
+    <p class="clau">Són dades que l'hotel ja té a la fitxa de cada reserva.</p>
+  </div>
+  <div class="chart">
+    <h3>Percentatge de reserves cancel·lades segons el perfil del client</h3>
+    <p class="sub"><span style="color:var(--risc);font-weight:600">■</span> Perfil de més risc &nbsp; <span style="color:var(--neutre);font-weight:600">■</span> Perfil de menys risc</p>
+    <div id="g-senyals" class="plot" role="img" aria-label="Gràfic de barres: taxa de cancel·lació per senyals del client"></div>
+    <details id="t-senyals"></details>
+  </div>
+</section>
+
+<!-- 5 · EL GIR -->
+<section class="capitol" id="c5">
+  <div class="text">
+    <p class="num-cap">Capítol 5 · El gir</p>
+    <h2>Les reserves «segures» són les que més es cancel·len</h2>
+    <p>Una reserva <strong>no reemborsable</strong> hauria de ser la més segura: el client perd els diners si cancel·la. En canvi, se'n cancel·len el <strong>99%</strong>.</p>
+    <p>No semblen clients normals:</p>
+    <p>• El <strong>98%</strong> arriben en <strong>blocs de 10 o més</strong>, amb la mateixa agència i el mateix dia d'arribada.<br>
+       • Es reserven amb <strong>7 mesos</strong> d'antelació i gairebé mai porten peticions especials.<br>
+       • Un 88% són de l'hotel de Lisboa, i gairebé totes consten com a clients de Portugal.</p>
+    <p>La hipòtesi més probable és que són <strong>blocs d'habitacions que un operador reserva i després allibera</strong>. Les dades no ho poden confirmar.</p>
+    <p class="clau">Prova l'interruptor: sense aquestes reserves, les reserves fetes amb més d'1 any d'antelació passen del 68% al 21% de cancel·lacions. Una part del «senyal» de l'antelació era aquest grup.</p>
+  </div>
+  <div>
+    <div class="chart">
+      <h3>Percentatge de reserves cancel·lades segons el tipus de dipòsit</h3>
+      <div id="g-diposit" class="plot baix" role="img" aria-label="Gràfic de barres: taxa de cancel·lació per tipus de dipòsit"></div>
+      <details id="t-diposit"></details>
+    </div>
+    <div class="chart">
+      <h3>Antelació i cancel·lació, amb i sense les reserves no reemborsables</h3>
+      <div class="toggle" role="group" aria-label="Quines reserves es mostren">
+        <button type="button" data-nr="totes" aria-pressed="true">Totes les reserves</button>
+        <button type="button" data-nr="sense_nr" aria-pressed="false">Sense les no reemborsables</button>
+      </div>
+      <div id="g-nr" class="plot baix" role="img" aria-label="Gràfic de barres: taxa de cancel·lació per antelació, amb opció d'excloure les no reemborsables"></div>
+    </div>
+    <div class="chart">
+      <h3>Com són les reserves no reemborsables</h3>
+      <table class="perfil" id="t-perfil"></table>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · EL MATÍS -->
+<section class="capitol" id="c6">
+  <div class="text">
+    <p class="num-cap">Capítol 6 · El matís</p>
+    <h2>La majoria d'habitacions cancel·lades es tornen a ocupar</h2>
+    <p>Que una reserva es cancel·li no vol dir que l'habitació quedi buida. Si l'hotel s'omple igualment, la pèrdua és molt més petita.</p>
+    <p>Les dades no diuen quantes habitacions té cada hotel, però es pot estimar a partir de la nit més plena: unes <strong id="cap-lis">226</strong> a Lisboa i unes <strong id="cap-alg">184</strong> a l'Algarve.</p>
+    <p>Si una nit hi ha més cancel·lacions que habitacions lliures, una part s'ha d'haver tornat a vendre per força. Així, <strong>com a mínim 3 de cada 4</strong> nits cancel·lades es van tornar a ocupar.</p>
+    <p class="clau">El risc real no és a l'estiu, quan l'hotel s'omple igualment, sinó a la <strong>temporada baixa</strong> (de novembre a febrer, i a Lisboa també l'agost), quan una cancel·lació sí que deixa una habitació buida.</p>
+  </div>
+  <div>
+    <div class="tiles" id="tiles-reventa" style="margin-top:0;margin-bottom:16px"></div>
+    <div class="chart">
+      <h3>Nits cancel·lades per mes: tornades a ocupar o potencialment buides</h3>
+      <p class="sub">Agost 2015 – juliol 2017. «Potencialment buides» és una cota màxima: algunes també es podrien haver tornat a vendre.</p>
+      <div class="llegenda"><span style="--c:var(--neutre)">Tornades a ocupar (mínim)</span><span style="--c:var(--risc)">Potencialment buides (màxim)</span></div>
+      <div id="g-reventa" class="plot alt" role="img" aria-label="Gràfic de barres apilades: nits cancel·lades revenudes o buides per mes i hotel"></div>
+      <details id="t-reventa"></details>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · QUÈ FER -->
+<section class="capitol ample" id="c7">
+  <div>
+    <p class="num-cap">Capítol 7 · Què fer</p>
+    <h2>Tres decisions per a la direcció de l'hotel</h2>
+    <div class="recos">
+      <div class="reco">
+        <span class="n">1 · Identificar</span>
+        <h3>Marcar les reserves de risc el primer dia</h3>
+        <p>Es reserva amb més de 3 mesos d'antelació, arriba per una agència en línia o com a grup, no té peticions especials i el client és nou o ja ha cancel·lat abans. Com més senyals coincideixen, més val la pena vigilar-la.</p>
+      </div>
+      <div class="reco">
+        <span class="n">2 · Actuar</span>
+        <h3>Confirmar o demanar dipòsit, sobretot a l'hivern</h3>
+        <p>A la temporada alta, l'hotel ja s'omple igualment. On una cancel·lació sí que costa diners és de novembre a febrer. És en aquests mesos on surt a compte demanar dipòsit o confirmar les reserves de risc.</p>
+      </div>
+      <div class="reco">
+        <span class="n">3 · Revisar</span>
+        <h3>Auditar els blocs «no reemborsables»</h3>
+        <p>Un 21% de l'ingrés cancel·lat ve de reserves suposadament no reemborsables que es cancel·len gairebé sempre. Cal saber si l'hotel les va cobrar i quins acords hi ha amb els operadors que les fan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DADES I LÍMITS -->
+<section class="capitol ample" id="dades">
+  <div class="notes">
+    <p class="num-cap">Dades, mètode i limitacions</p>
+    <h2>Com s'ha fet</h2>
+    <h3>Dades</h3>
+    <p>Antonio, N., de Almeida, A. i Nunes, L. (2019). <em>Hotel booking demand datasets</em>. Data in Brief, 22, 41–49. Són 119.390 reserves amb arribada entre l'1 de juliol de 2015 i el 31 d'agost de 2017. Després de la neteja (es treuen grups de 5 o més adults, preus de 0 o de més de 1.000 € i estades de 0 nits) en queden 117.395.</p>
+    <h3>Mètode</h3>
+    <ul>
+      <li><strong>Ingrés cancel·lat</strong> = preu mitjà per nit (ADR) × nits, per a les reserves cancel·lades. Usa el preu de la reserva, no el que realment s'hauria cobrat.</li>
+      <li><strong>Capacitat estimada</strong> = el percentil 99 de les habitacions ocupades per nit (reserves no cancel·lades, dades sense netejar). Es treuen el primer i l'últim mes, perquè hi queden estades a mitges.</li>
+      <li><strong>Nits tornades a ocupar (mínim)</strong>: per a cada nit, la part de les cancel·lacions que supera les habitacions lliures. <strong>Potencialment buides (màxim)</strong>: la resta.</li>
+    </ul>
+    <h3>Limitacions</h3>
+    <ul>
+      <li>Només són dos hotels, entre 2015 i 2017. Les conclusions no es poden generalitzar a altres hotels sense comprovar-les.</li>
+      <li>La capacitat és una estimació. No té en compte els tipus d'habitació, ni que l'hotel pugui haver canviat de mida, ni quan es va fer la cancel·lació.</li>
+      <li>Els senyals estan relacionats entre si: per exemple, les reserves de grups i d'agències solen tenir més antelació. Aquí no s'ha separat l'efecte de cada senyal.</li>
+      <li>L'explicació de les reserves no reemborsables és una hipòtesi. Les dades no diuen si l'hotel les va cobrar.</li>
+    </ul>
+    <h3>Eines</h3>
+    <p>Anàlisi i preparació de dades amb R (tidyverse). Visualització amb Plotly.js en una pàgina HTML estàtica. El codi és a <code>scripts/prepare_data.R</code>.</p>
+  </div>
+</section>
+
+<footer>PAC 3 · Visualització de dades · UOC</footer>
+</main>
+
+<script src="data/data.js"></script>
+<script src="assets/story.js"></script>
+</body>
+</html>
